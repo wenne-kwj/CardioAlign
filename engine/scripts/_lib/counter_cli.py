@@ -1,11 +1,4 @@
 #!/usr/bin/env python3
-"""Count/segment RGB targets or evaluate pairs with per-FOV blue Otsu.
-
-Use count/evaluate --help. Default .npy inputs are CHW BGR float [0,1], matching
-the BF models' saved predictions. Raster images are read at their native bit
-depth. No model inference, intensity stretching or resizing. Otsu is computed
-independently for each complete GT/prediction; its algorithm is fixed.
-"""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -286,7 +279,7 @@ def parser():
     common.add_argument('--blue-min-area', type=int, help='Minimum B instance area, default 50 pixels')
     common.add_argument('--blue-threshold-mode', choices=('otsu', 'fixed'),
                         help='Blue threshold: per-FOV otsu (default), or explicit legacy fixed mode')
-    common.add_argument('--iou-threshold', type=float, help='Minimum valid instance IoU, default 0.5')
+    common.add_argument('--iou-threshold', type=float, help='Minimum valid instance IoU, default 0.15')
     common.add_argument('--npy-order', choices=('RGB', 'BGR'), default='BGR')
     common.add_argument('--npy-layout', choices=('CHW', 'HWC'), default='CHW')
     common.add_argument('--npy-range', choices=('unit', 'uint8', 'uint16', 'signed_unit'), default='unit')
