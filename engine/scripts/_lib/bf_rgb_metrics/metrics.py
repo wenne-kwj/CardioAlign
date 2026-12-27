@@ -34,7 +34,7 @@ class DetectionConfig:
     green_threshold16: float = 20 * 257
     red_min_area: int = 15
     blue_min_area: int = 50
-    iou_threshold: float = .5
+    iou_threshold: float = .15
     blue_threshold_mode: str = 'otsu'
 
     def __post_init__(self):
@@ -270,7 +270,7 @@ def _areas(labels):
     return areas
 
 
-def match_instances(prediction, target, iou_threshold=.5, *, include_matches=False):
+def match_instances(prediction, target, iou_threshold=.15, *, include_matches=False):
     """Maximum-cardinality one-to-one matching on threshold-valid IoU edges.
 
     Sparse intersections avoid dense N_gt x N_pred allocations. Importantly,
